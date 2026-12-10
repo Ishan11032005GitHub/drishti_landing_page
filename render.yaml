@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: drishti-landing-page
+    runtime: static
+    buildCommand: npm ci
+    staticPublishPath: .
