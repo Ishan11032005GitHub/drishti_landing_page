@@ -4,7 +4,7 @@ const path = require("path");
 
 const port = Number(process.env.PORT || 8080);
 const root = __dirname;
-const allowedFiles = new Set(["index.html", "login.html", "styles.css", "app.js", "config.js"]);
+const allowedFiles = new Set(["index.html", "styles.css", "app.js", "config.js"]);
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -12,7 +12,7 @@ const contentTypes = {
 };
 
 const server = http.createServer((request, response) => {
-  const pathname = request.url.split("?")[0] === "/" ? "index.html" : request.url.replace(/^\/+/, "").split("?")[0];
+  const pathname = request.url === "/" ? "index.html" : request.url.replace(/^\/+/, "").split("?")[0];
   if (!allowedFiles.has(pathname)) {
     response.writeHead(404, { "Content-Type": "application/json" });
     response.end(JSON.stringify({ ok: false, error: "Not found" }));

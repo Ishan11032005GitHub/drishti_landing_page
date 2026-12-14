@@ -3,11 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a Drishti account and choose your astrology consultation.">
   <title>Drishti Astrology</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="page-shell"><p class="panel-copy">Opening Drishti…</p></main>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="brand-mark" aria-hidden="true">D</div>
+      <p class="eyebrow">DRISHTI ASTROLOGY</p>
+      <h1>Two traditions.<br>One clear path.</h1>
+      <p class="hero-copy">Create your account to enter Drishti and choose the astrology consultation that fits your question.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="account-title">
+      <div id="create-account-view">
+        <p class="panel-kicker">YOUR DRISHTI ACCOUNT</p>
+        <h2 id="account-title">Begin your journey</h2>
+        <p class="panel-copy">Create a local account to unlock the chatbot choices.</p>
+        <form id="account-form">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="80">
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8">
+
+          <button type="submit">Create account</button>
+          <p id="form-error" class="form-error" role="alert"></p>
+        </form>
+        <p class="privacy-note">Your account details are stored only in this browser.</p>
+      </div>
+
+      <div id="dashboard-view" hidden>
+        <p class="panel-kicker">ACCOUNT READY</p>
+        <h2>Welcome, <span id="account-name"></span></h2>
+        <p class="panel-copy">Choose a chatbot to continue.</p>
+        <div class="bot-options">
+          <a id="western-link" class="bot-card western" target="_blank" rel="noopener noreferrer">
+            <span class="bot-label">WESTERN BOT</span>
+            <strong>Explore tropical astrology</strong>
+            <span>Charts, aspects, transits and consultation</span>
+          </a>
+          <a id="vedic-link" class="bot-card vedic" target="_blank" rel="noopener noreferrer">
+            <span class="bot-label">VEDIC BOT</span>
+            <strong>Explore Vedic astrology</strong>
+            <span>Traditional Vedic chart guidance</span>
+          </a>
+        </div>
+        <button id="sign-out" class="secondary-button" type="button">Use another account</button>
+      </div>
+    </section>
+  </main>
+
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
